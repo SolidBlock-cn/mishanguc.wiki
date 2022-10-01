@@ -6,27 +6,31 @@ This mod adds a series of blocks and items.
 
 #### Road blocks
 
-The mod adds a series of road blocks to construct roads in your cities. Roads are currently all asphalt roads, with support for white and yellow lines, and combination lines in some cases.
+The mod adds a series of road blocks to construct roads in your cities, they support white and yellow lines and in some cases composed lines. Road blocks include full blocks and slabs. Different from some similar mods, in this mod roads and their lines painted are in the same block, instead of being other blocks above road blocks.
 
-Different from some similar mods, in this mod roads and their lines are in the same block. Road blocks include full blocks and slabs.
+Currently, road lines has the following types:
 
-Most oriented blocks can be switched directions when player is sneaking. For example, when a straight-line road block is placed, the line is through the front-back direction of the player's looking; if placed while sneaking, the line is through the left-right direction of the player's looking.
+- Straight line. Includes white and yellow and includes normal, double and thick line. When placed, the line is by default through the front-back direction. If placed while sneaking, the line is through the left-right direction.
+- Offset line. The line is offset compared to the central line of road blocks. When placed, the line is through the front-back direction and offset left. If placed while sneaking, the offset is to the right. "Half double lines" is also offset line with smaller offset, which equals to the place of one of the double lines. Mixed usage of double lines and half-double lines can make lane lines that indicate one-way shift.
+- Right angle. The two sides of the right angle locate on the central line of the block, and the angle point locates at the center. The direction surrounded by the right angle will be closest towards your horizontal looking direction when placed. The color and type of two sides of the right angle can be same or different.
+- Bevel. Similar to right angle, but connected with one 45° line.
+- Offset right angle. Used to connect offset lines and non-offset lines that compose a right line. In this right angle, one side is offset while the other locates on the central line. Therefore, the point locates on one central line of the block, but not the center. When placed, the side that is more parallel to your looking direction is in the central, and the other side is offset.
+- T-shaped. Connects three sides. The line part on the side can be same as or different from the main line.
+- Mixed straight and bevel. Usually used where the straight line and bevel line are joined. When placed, the straight line will be parallel to your looking direction, and the direction surrounded by the bevel line will also be closest to your looking direction. The color and type of the straight line and bevel line may be different; when the colors are different, the bevel line may be above or beneath the straight line, which is dependent to the line of nearby blocks.
+- Cross-shaped line.
+- Automatic line. It will determine its line according to nearby blocks. Includes auto right angle and auto bevel angle, the difference of which is whether the line generated is right angle or bevel angle when only two adjacent sides have lines connected. When there is a block update nearby the auto-line road block, the line of itself will be determined and will no longer auto change. You can also click the top of auto-line block to manually trigger block update.
 
-The mod has auto-line roads (including slabs), which when nearby block updates, can determine the line type, direction and color of itself, according to lines of nearby roads (you can also manually trigger by clicking the top of the block). Not all lines in each type, direction and color are supported; therefore, in many cases the converted block does not match properly with nearby road blocks. The auto-line road blocks are directly converted to other blocks, so if there are nearby block update of roads again, its lines will not change again.
+When the player stands on a road block, the speed is multiplied by 1.75. This multiplier does not "override" the Speed status effect or other attribute modifiers. To speak accurately, the speed-up exists as long as the player steps on blocks with `mishanguc:roads` tag.
 
-[SINCE 0.2.0] When player steps on a road block, the speed is multiplied by 1.75. This multiplier does not "override" the Speed status effect or other attribute modifiers. To speak accurately, the speed-up exists as long as the player steps on blocks with `mishanguc:roads` tag.
-
-[SINCE 0.2.0] Snow cannot be placed on road blocks.
-
-Road blocks cannot be crafted at present.
+Snow cannot be placed on road blocks. Road blocks cannot be crafted at present. Each road block has a corresponding slab, which has same characteristics as their base blocks.
 
 #### Light blocks
 
 The mod adds light blocks, including full light blocks and decoration blocks. These blocks (except full blocks) are waterloggable. All blocks glow without the redstone power.
 
-Light blocks are categorized white, yellow and cyan, in which the white light is the most luminous. Full light blocks can be crafted from glowstone dust, dye of the color and concrete of the color, and can be cut into light decoration blocks in various shapes in a stonecutter.
+Light blocks include white, yellow and cyan, within which the white light is the most luminous. Full light blocks can be crafted from glowstone dust, dye of the color and concrete of the color, and can be cut into light decoration blocks in various shapes in a stonecutter.
 
-Strip wall light blocks and strip wall light tubes can be placed on walls, floors or ceilings. When placed on wall, it's by default horizontal, and you can make it vertical placed by sneaking.
+Strip wall light blocks and strip wall light tubes can be placed on walls, floors or ceilings. When placed on wall, they are by default horizontal, or vertical if you are sneaking.
 
 Corner light tubes are combinations of two strip light tubes, one on ceiling or on floor, and one on wall. A corner light tube can be crafted from two corresponding strip light tube blocks.
 
@@ -36,48 +40,68 @@ Besides, there are auto-connecting decoration light blocks, which are attached t
 
 #### Sign blocks
 
-The mod adds sign blocks in various materials, including hung signs and wall signs. Hung signs can be written on both sides, and when near block or sign bar blocks above, sign bars are displayed. In hung signs, texts correspond to directions, and rotations are not supported, so when placing blocks with NBT, make sure the placing direction consists with when picked, in prevention of disappearance of texts.
+The mod adds sign blocks in various textures, all of which are waterloggable. They have two main types:
 
-The mod contains an invisible sign block as well as a glowing invisible block [SINCE 0.1.6], which is invisible, but the text on it is.
+- Hung sign. Hung under the block above, with two sides where texts can be written. If it connects to solid blocks or sign bar blocks above, the sign bar will be shown. The text on the hung sign corresponds to direction, and rotation is not yet supported. If you place blocks with NBT, you may need to make should the direction placed is the same as when you get, or the text may not show. (For instance, if you hold Ctrl and pick a hung sign block with sides facing south and north, then when placed it should be also south-north. If the block placed is with sides facing east and west, then the north and south side do not exist so the text you saved does not show.)
+- Wall sign. Placed on the surface of block (can be side, top, bottom). Only one side can have text. Besides, the mod also provides an invisible sign and invisible glowing side, which are invisible but the text on them is visible.
 
-All signs are waterloggable. Besides, wall signs can be placed on floor and ceilings, which is different from vanilla.
-
-Click the sign to edit text. Multiple-line text is supported. You can se the following properties for each line:
+Click the sign to edit text. For hung signs, click the side to edit texts on that side. Sign supports multiline texts. You may set following properties for each line of text:
 
 - Bold, italic, underline, strikethrough and obfuscation.
-- Text size. Default value depends on block. Default text size for hung sign blocks is 5, for wall sign blocks is 6, and for full wall sign blocks (including *two* invisible sign*s*) is 8.
+- Text size. Default value depends on block. Default text size is 6, and for full wall sign blocks (including two invisible sign*s*) is 8.
 - The offset on X, Y and Z axes. Pay attention to the Z-offset, which may move your texts out of the plane, possibly to display behind the sign (causes invisibility) or in front of the sign (midair text).
-- Scale on X and Y, the effect of which adds on text size. No Z-scale, as the text is on the plane. Scaling on Z axis is meaningless.
+- Scale on X and Y, the effect of which adds on text size. Note that is the scale is zero, the text does not show. There is no Z-scale, as the text is within the plane. Scaling on Z axis is meaningless.
 - Rotation on X, Y and Z axes.
-- Text color. You can click the button to adjust text color (only 16 vanilla colors), or type a custom color in the text field (number value, hex in "#aaRRGGBB" form, or in-game color name). If the color in the text field is not a vanilla color, the button could be disabled.
-- [SINCE 0.1.6 & MC version ≥ 1.17] Text outline color. You click the button to set: no outline displayed, determine outline color according to text color (similar to vanilla glowing sign), select a vanilla color, or an auto glow color for vanilla colors. Customization for outline color is not supported yet.
+- Text color. You can click the button to adjust text color (only 16 vanilla colors), or type a custom color in the text field (number value, hex in "#aaRRGGBB" form, or in-game color name). If the color in the text field is not a vanilla color, the button could be disabled, but you can still specify colors in the text box.
+- [For MC version ≥ 1.17] Text outline color. You click the button to set: no outline displayed, determine outline color according to text color (similar to vanilla glowing sign), select a vanilla color, or an auto glow color for vanilla colors. Customization for outline color is not supported yet.
 - Shade. Not recommended. When multiple texts in different directions have shade on, text layers may be displayed correctly.
-- Absolute mode. Lines with absolute mode will be ignored when rearranging texts.
-- Horizontal and vertical alignment. Note when you have multiple signs visually connected, you may find that the alignment is based on the sole sign, instead of the multiple signs.
+- Absolute mode. Lines in absolute mode will be ignored when rearranging texts.
+- Horizontal and vertical alignment.
 
-When adding multiple lines of text, texts are not automatically rearranged, and you may find multiple lines overlap. You can click "Rearrange all" to arrange all text lines except those with absolute mode, and text lines will be arranged according to text size. Text lines with different vertical aligns are mutually independent. Each line of text keeps a margin of 1/8 lines above and below the line. Of course, you can manually adjust the Y-offset to arrange them.
+Buttons are enhanced on the sign edit screen: Click the button to adjust value; right-click the button or Shift-click to adjust in opposite direction; click with the mouse wheel or click with Shift+Alt to return default value. Mouse wheel can also be scrolled to adjust values. Besides, hold Ctrl to adjust 8 times speed, or hold Alt to adjust 1/8 times speed.
 
-[SINCE 0.1.6] If you haven't added texts yet, you can decide to apply double-line text templates, which is a large line plus a small line. (This style is usually used in subway stations, which is a line of local language plus a line of English.) For hung signs, if texts exist on the back side, you can copy from them. When copying texts from back side, X-axis offset and horizontal alignment of all lines will become opposite, and arrow characters (like '`→`') will also be opposite, which makes much convenience when making bi-direction text signs. [SINCE 0.1.7] You can also click "flip" button to flip the current text, or click while holding "Ctrl" to flip all texts.
+Several sign blocks can be placed connected, but the texts are not auto-connected. However, the text can exceed the area of the sign itself. For example, if you have two sign blocks placed together, and need center text on the connected sign, you may type for the left sign, set the alignment to center, and right-offset 8 units.
 
-[SINCE 0.1.7] If you want to customize ths JSON text, you can input `-json <raw JSON>` in the text box, e.g. `-json {text:"Some text", color:red, bold:true}`. The JSON recognized in this mod is "lenient", so you can leave out quotation marks for keys and values.
+When adding multiple lines of text, texts are not automatically rearranged, and you may find multiple lines overlap. You can click "Rearrange all" to arrange all text lines except those in absolute mode, and text lines will be arranged according to text size. Text lines with different vertical aligns are mutually independent. Each line of text keeps a margin of 1/8 lines above and below the line. Of course, you can manually adjust the Y-offset to arrange them.
 
-[SINCE 0.2.0] You can type `-rect <width> <height>` to make a specified rectangle. Its side is also affected by text size and X and Y scales.
+If you have not created text on the sign yet, you can directly add text, or simply apply templates, which include:
 
-[SINCE 0.2.0] You can type `-pattern <pattern name>` to create a pattern defined by this mod. This mod only installed pre-defined several arrow patterns. Although they can be achieved by texts, there are some issues: unless the player enables "force Unicode font", the up/down/left/right arrow characters (`↑↓←→`) displays one time larger than corner arrow characters (`↖↙↗↘`), and these characters are not aligned well; for example, two arrow characters are not displayed on a same horizontal baseline. In light of such issues, I suggest directly using `-pattern <pattern name>` to display arrows. Available pattern names include: `al`, `ar`, `at`, `ab`, `alt`, `art`, `alb`, `arb`, `circle`, `ban`.
+- Two lines of centered text, and the size of the second line is half as the first. Usually used to make bilingual signs.
+- A left-arrow and two lines of left-aligned text, used to make bilingual signs with a left arrow.
+- A right-arrow and two lines or right-aligned text, used to make bilingual signs with a right arrow.
 
-Buttons are enhanced on the sign edit screen: Click the button to adjust value; right-click the button or click with Shift down to adjust in opposite direction; click with the mouse wheel or click with Shift+Alt to return default value. Mouse wheel can also be scrolled to adjust values. Besides, hold Ctrl to adjust 8 times speed, or hold Alt to adjust 1/8 times speed.
+For hung signs, if there is text already present on the back side, you can copy from it. When copying text from the back, all X-offset and horizontal alignments will be flipped, and arrow characters (e.g. `→`) in the text will also flip. This is quite convenient when creating signs with text on both sides.
+
+You can click "flip" when selecting one line of text. The X-offset, horizontal alignment and arrow characters will be flipped. Click "flip" with Ctrl down to flip all lines.
+
+Each line of text can define special content, such as:
+
+- `-json <raw JSON>` in the text box, custom JSON text, e.g. `-json {text:"Some text", color:red, bold:true}`. The JSON parser in this mod is "lenient", so you can leave out quotation marks for keys and values.
+- `-rect <width> <height>` to make a rectangle. The size of the rectangle will be also affected by text size and X and Y scales.
+- `-pattern <pattern name>` to create a pattern defined by this mod. This mod only installed pre-defined several arrow patterns. Although they can be achieved by normal texts, there are some issues: unless the player enables "force Unicode font", the up/down/left/right arrow characters (`↑↓←→`) displays one time larger than corner arrow characters (`↖↙↗↘`), and these characters are not aligned well; for example, two arrow characters are not displayed on a same horizontal baseline. In light of such issues, `-pattern <pattern name>` can be used to display patterns, which are not affected by font type and make sure strict alignment. Available pattern names include: `al`, `ar`, `at`, `ab`, `alt`, `art`, `alb`, `arb`, `circle`, `ban`, `ulb`, `urb`, `ult`, `urt`.
+- `-texture <texture path>` to display a texture. The display of the texture is dependent on your resource pack. Letting servers send custom textures to client or access network images are not supported yet.
 
 #### Handrails
 
-Since mod 0.1.7, handrail blocks are added. They are waterloggable.
+Handrail blocks serve as decorations. There are one-block high so cannot prevent mobs from passing. Handrail blocks are waterloggable.
 
 Handrail blocks take in 5 forms:
 
-- NORMAL. The handrail appears at the edge of a hold block. When placing, its shape direction is perpendicular to your horizontal looking direction. In other word, when you place a handrail block, it is "horizontal". Which edge will be placed on, is decided by where your crossbar hits.
-- CENTER. Located at the central position of the block. In this case, the block has auto connection, which is similar to fence and glass pane. But, different from fence and glass pane, the handrail is connected to at least to direction. If there is no block nearby when placed, the handrail block will display perpendicular to your horizontal looking direction when placed. If nearby block changes, this handrail block will change as well.
-- CORNER. Two NORMAL handrail blocks overlap. In the same space of a NORMAL handrail block, place a block perpendicular to it to make a corner handrail block. When you break one part of this block, the other part will be kept.
+- NORMAL. The handrail appears at the edge of a hold block. When placed, its shape direction is perpendicular to your horizontal looking direction. In other word, when you place a handrail block, it is "horizontal". Which edge will be placed on, is decided by where your crossbar hits.
+- CENTER. Located at the central position of the block. In this case, the block has auto connection, which is similar to fence and glass pane. But, different from vanilla fence and glass pane, the handrail is connected to at least two directions. If there is no block nearby when placed, the handrail block will display perpendicular to your horizontal looking direction when placed. If nearby block changes, this handrail block will change as well.
+- CORNER. Two NORMAL handrail blocks overlap. In the same space of a NORMAL handrail block, place a block perpendicular to it to make a corner handrail block. As this type of block is actually composed of two NORMAL handrails, when harvested, two ones are dropped.
 - OUTER. Similar to CORNER, but displays in an outer area from the handrail. In this case, the nearby perpendicular two handrails should be placed in advanced, and then place the handrail block in an appropriate position. Note that in this case, its shape will not change even if nearby handrails change.
-- STAIR. Placed near the edge or above the stairs block (expected upside-down stairs), the block will automatically match the shape of stairs.
+- STAIR. Placed on stairs or where stairs and floor connect. The block will automatically match the shape of stairs.
+
+#### Blocks with custom colors
+
+The mod supports some blocks with custom colors.
+
+The color of colored blocks obtained in creative inventory is not fixed. The color of block placed is dependent on the color of nearby blocks.
+
+Pick a block by pressing mouse wheel, or mine a block and collect drops, then the color is fixed. The color placed is still that color.
+
+You can modify block color with `/data merge block <pos> {color:<color>}`, where the value is `<color>` is the integer that corresponds to the hex from `#rrggbb`. You can also adjust block colors with a Color Tool.
 
 ### Tools
 
@@ -93,38 +117,44 @@ Click a block or entity to see the ID (including raw ID and text ID) and name of
 
 #### Fast building tool
 
-Used to quickly place or remove multiple blocks. When pressing "break" button (default left mouse button), blocks on a plane in the range that match the matching rule will be removed. When pressing "use" button (default right mouse button), block on a plane in the range that match the matching rule will be copied (if you have a block on offhand, the block on your offhand will be placed, instead of copying blocks on that plane). When holding this item, you can see the outline of blocks to be broken and blocks to be placed, as a simple preview.
+Used to quickly place or remove multiple blocks. When pressing "break" button (default left mouse button), blocks on a plane in the range that match the matching rule will be removed. When pressing "use" button (default right mouse button), block on a plane in the range that match the matching rule will be copied (if you have a block on offhand, the block on your offhand will be placed, instead of copying blocks on that plane). When holding this item, you can see the outline of blocks to be broken and blocks to be placed, as a simple "preview".
 
 There are following four matching rules:
 
-- Same block state: Blocks must be identically same, including its properties. For example, oak stairs facing east only match with oak stairs facing east, instead of oak stairs facing south. The matching rule only checks block states nad does not check block entities.
-- Same block: Blocks must be same but properties can be different. For example, oak stairs facing east can match with oak stairs facing south, but does not match with birch stairs.
+- Same block state: Blocks must be identically same, including its properties. For example, oak stairs facing east only match with oak stairs facing east, instead of oak stairs facing south. The matching rule only checks block states and does not check block entities.
+- Same block: Blocks must be the same but properties can be different. For example, oak stairs facing east can match with oak stairs facing south, but does not match with birch stairs.
 - Same material: Blocks match as long as they are in same material. For example, oak planks, oak stairs, birch stairs, spruce fence and so on, match, as they are in same material. Notice that grass blocks and dirt are in different materials, even if both of them look like dirt.
 - Any: Blocks always match.
 
-When blocks are placed, block update is triggered, and also whether block can be placed will be checked before the placement. But the placement does not check whether the placed blocks are blocked by entities. That's to say, even there are entity where blocks are placed, you can also place blocks with this tool, making entities stuck inside.
+When blocks are placed, block update is triggered, and also whether block can be placed will be checked before the placement. But the check does not include whether the room is occupied by entities. In other words, even there are entity where blocks are placed, you can also place blocks with this tool, making entities stuck inside.
 
-[SINCE 0.1.6] You can hold Shift to place or break fluids. Scrolling mouse wheel while holding Shift or Alt can quickly switch matching mode.
+You can hold Shift to place or break fluids. Scroll mouse wheel while holding Shift or Alt to quickly switch matching mode.
 
-This tool can be used only in Creative Mode.
+This tool can be used only in Creative Mode. Non-operators cannot place and break operator blocks (such as command blocks).
 
 #### Rotating tool
 
 Click a block to rotate. Hold Shift to rotate in opposite direction. This tool can be used even in Survival Mode.
 
-[SINCE 0.2.0] This tool has durability. In non-Creative Mode, each rotation wears off one durability. However, if the block rotates is identical to the block before rotation, durability will not be worn.
+This tool has durability. In non-Creative Mode, each rotation wears off one durability. However, if the block rotates is identical to the block before rotation, durability will not be worn.
 
-[SINCE 0.2.0] Rotating tools can be crafted with a pink dye, netherite ingots and wooden sticks.
+Rotating tools can be crafted with a pink dye, netherite ingots and wooden sticks.
 
-Notice: Since 0.1.7, block entities cannot be rotated, but texts on hung sign blocks correspond to directions when stored in NBT data. Therefore, for versions above 1.17, when rotating hung sign blocks, text will disappear, and when rotating again, text may display at the former positions, instead of rotated 180°. This issues cannot be fixed yet, but you can manually handle it with the text copy tool. In 1.16.5, as block entities can be rotated, texts on hung sign blocks can be normally rotated.
+Notice: Since 0.1.7, block entities cannot be rotated, but texts on hung sign blocks correspond to directions when stored in NBT data. Therefore, for versions above 1.17, when rotating hung sign blocks, text will disappear, and when rotating again, text may display at the former positions, instead of rotated 180°. This issue cannot be fixed yet, but you can manually handle it with the text copy tool. In 1.16.5, as block entities can be rotated, texts on hung sign blocks can be normally rotated.
+
+Non-operators cannot modify operator blocks (such as command blocks) with this tool.
 
 #### Mirroring tool
 
-Click the block to mirror (flip) it in the direction clicked. For example, there's a stairs block facing east; click the east or west side to make it west-facing, and clicking the south or north side has no effect, as it is symmetrical in south-north axis. This tool can be used in Survival Mode. [SINCE 0.2.0] When clicking the top or bottom of the block, the mirroring direction will be determined from player's facing.
+Click the block to mirror (flip) it in the direction clicked. For example, there's a stairs block facing east; click the east or west side to make it west-facing, and clicking the south or north side has no effect, as it is symmetrical in south-north axis. This tool can be used in Survival Mode. When clicking the top or bottom of the block, the mirroring direction will be determined from player's facing.
 
-[SINCE 0.2.0] This tool has durability. In non-Creative Mode, each mirroring wears off one durability. However, if the mirrored block is identical to the block before mirroring, the durability will not be worn.
+This tool has durability. In non-Creative Mode, each mirroring wears off one durability. However, if the mirrored block is identical to the block before mirroring, the durability will not be worn.
 
-[SINCE 0.2.0] Mirroring tools can be crafted from cyan dye, lime dye, netherite ingots and wooden sticks.
+Mirroring tools can be crafted from cyan dye, lime dye, netherite ingots and wooden sticks.
+
+Notice: same as rotating tools, the tool cannot mirror block entities since 1.17. Therefore, when you use mirroring tools on hung sign blocks, text will not change.
+
+Non-operators cannot modify operator blocks (such as command blocks) with this tool.
 
 #### Slab tool
 
@@ -132,17 +162,17 @@ Can be used to break the half of a double slab block. For example, holding this 
 
 Since Minecraft 1.17, it can convert blocks *that have* slabs (only vanilla blocks and blocks in this mod, not including blocks in other mods) to a corresponding slab. For example, breaking an oak planks block can turn it into an oak slab. This future is not supported in Minecraft 1.16.5.
 
-[SINCE 0.2.0] This tool can be crafted from shears, stone (not cobblestone) and sticks. Notice that this tool cannot be effective like pickaxes or axes.
+This tool can be crafted from shears, stone (not cobblestone) and sticks. Notice that this tool cannot be effective like pickaxes or axes.
 
 #### Force placing tool
 
-Can be used to force placing or break a block without causing block updates. If block already exists where the block will be placed, the already-existing block will be replaced. This tool can make hovering attaching blocks that should not have been successful usually. When holding this tool, the outline of the block to be broken and the block to be placed is displayed.
+Can be used to force placing or break a block without causing block updates. Whether the block can be placed will not be checked. If another block already exists where the block will be placed, the already-existing block will be replaced. This tool can make floating attaching blocks that should not have been successful usually (for example, placing a flower on stone or in midair). When holding this tool, the outline of the block to be broken and the block to be placed is displayed.
 
-When placing blocks, the block clicked will be copied, but if you have a block on your offhand, that block will be placed instead. When holding Shift, you can place and destroy fluid (water or lava). When *destroying* a fluid block, nearby fluid (if there is) will not flow, but if you *place* a fluid block with the block, it will flow normally.
+When placing blocks, the block clicked will be copied, but if you have a block or Carrying Tool on your offhand, that block will be placed instead. When holding Shift, you can place and destroy fluid (water or lava). When *destroying* a fluid block, nearby fluid (if present) will not flow, but if you *place* a fluid block with the block, it will flow normally.
 
-You can also remove entities with this tool, without having animation of entities hurt, or any side effect. For example, removing villagers does not cause them to raise price; removing slimes does not make them divide. This tool may fail to remove ender dragon clearly, but you can remove wardens climbing out, or even kill Creative Mode players.
+You can also remove entities with this tool, without having animation of entities hurt, or any side effect. For example, removing villagers does not cause them to raise price; removing slimes does not make them divide. This tool can remove wardens climbing out, or even kill Creative Mode players.
 
-This tool can be used by Creative Mode players only.
+This tool can be used by only Creative Mode players by default. Game rules can define which players can use it. Note: even if non-operators using this item can still place or break command blocks, so if the server uses command blocks, operators may need to set game rules to prevent non-operators from using this item, avoiding Creative Mode players to modify command bocks with this item.
 
 #### Block state tool
 
@@ -155,6 +185,8 @@ This tool can't be crafted, but can be used in Survival Mode.
 Click a block entity or entity to see all of its NBT data tags.
 
 Notice NBT data may differ between client and server (including in single-player mode). For example, chest is *always* empty in client side. This tool queries the server data of block entity or entity.
+
+This tool can't be crafted, but can be used in Survival Mode.
 
 #### Text copy tool
 
@@ -169,7 +201,7 @@ This tool can be crafted with papers, slime blocks and wooden sticks. The tool h
 
 #### Explosion tool
 
-Explosion tool is added in 0.2.0 and can be got only in Creative Mode. There are multiple properties predefined in the creative inventory.
+Explosion tool can be obtained only in Creative Mode. There are multiple properties predefined in the creative inventory.
 
 When holding this item, clicking "use" button (by default the right mouse button) to any block within 64 meters will cause an explosion. The properties like power and type of the explosion depend on the item property. Explosion irritates nearby entities, causing villagers to raise price or wolves to be hostile to you, but if you explode while sneaking, they will not be irritated. Besides, even in Survival Mode, the explosion will not hurt players causing it; in other words, players are immune to explosions caused by themselves.
 
@@ -185,16 +217,63 @@ If explosion tool is used in Creative Mode, no block is dropped regardless of it
 
 This tool can be used in dispensers. When a dispenser with an explosion tool installed is triggered, if there is some blocking of blocks or entities (except sneaking entities) in the area of 64 meters in front, explosion is caused at the blocking. Blocks and entities with empty collision box (such as torch, marker armor stands, dropped items) and spectator players will not be treated as blocking. When exploded with the dispenser, item durability is worn, no players is immune to it, and no entities will not be irritated.
 
+To avoid abusing of this mod, operators may set game rules to set only which players are allowed to use this item (by default all players can use). For example, `/gamerule mishanguc:explosion_tool_access OP_ONLY` to allow only operators to use this item. This will cause item cannot be used in dispensers.
+
 #### Omnipotent tool
 
 This tool has infinite durability, mining speed, attacking hurt and attack speed.
 
 In Survival Mode, this tool can be used to mine any block instantly (of cause, bedrock cannot be mined), and the mining is always seen as effective, dropping items the same as what would be dropped when mined by effective tools, and can be also affected by enchantments such as Silk Touch and Fortune.
 
-When attacking entities, they will be definitely slain. Compared to force placing tool, the omnipotent tool *kills* entities instead of *removing* entities, so it can normally irritate entities or make slimes divide, can normally kill ender dragon, and cannot kill wardens climbing out. Clicking "use" button (default right mouse button) can heal it totally.
+When attacking entities, they will be definitely slain. Compared to force placing tool, the omnipotent tool *kills* entities instead of *removing* entities, so it can normally irritate entities or make slimes divide, and cannot kill wardens climbing out.
 
-Similar to netherite tools, this tool is totally fireproof.
+Clicking "use" button (default right mouse button) can heal an entity totally.
+
+Similar to netherite tools, this tool is totally fireproof when dropped.
 
 #### Color tool
 
-Can be used to pick a color for any block, and apply the block to some specific blocks in this mod that support custom color.
+Left-click to record a color into this item from a block, and right-click a block to apply the color on it.
+
+If the picked block is not colored block, the color will be its map color or material color, which may differ from what it looks, for example, glass is black.
+
+Right-click on a customizable colored block to set its color. If the block is not customizable colored, but has a corresponding customizable colored block in this mod (e.g. stone → colored stone), the block will be converted.
+
+The item can be used in Survival Mode, each usage wears off one durability. Picking color does not wear off durability.
+
+### Road tool
+
+Road tool is mainly applied on road blocks. Left-click to remove lines and right-click to convert to auto-line road blocks or slabs.
+
+The item can be used in Survival Mode. Each clearing or drawing line wears one durability.
+
+### Tp tool
+
+Use this item to teleport to any place, no more than 64 blocks far. Note that you may be crushed into a block after teleporting. Each usage of this item wear off durability, and the number of durability worn depends on the distance teleported.
+
+### Growth tool
+
+Use this tool to adjust the growing state of nearby crops and mobs. Crops, baby animals and baby monsters instantly mature. Hold Shift to realize opposite effects: crops come back to initial stages, and animals and monsters become babies. Each time used, the effect for each block or entity wears one durability.
+
+### Carrying tool
+
+Carrying tool can directly pick a block or entity, and place or throw it anywhere.
+
+Left-click a block or entity to pick it, storing all data in the item. For each item, each time only one block or entity can be picked. In Survival Mode, if a carrying tool has already picked a block or entity, you cannot pick other blocks or entities before releasing (placing or throwing) it. In Creative Mode, you can continue picking another block or entity, overriding existing one.
+
+Right-click on a block to place the block or entity you picked. Right-click in the midair to throw it. After releasing the block or entity you picked, you can pick other blocks or entities. In Creative Mode, one block or entity can be placed or throw multiple times, which means duplicating it.
+
+All block states and block entity data or entity data of what placed or thrown will be restored as is. When throwing blocks, they may hit entities and cause harms, or drop as a result of failure of landing normally.
+
+By default, all players can use this item without wearing durability. Non-operators are not allowed to carry operators such as command blocks. If needed, operators may set game rules to limit players that have access to it. For example. `/gamerule mishanguc:carrying_tool_access CREATIVE_ONLY` to allow only Creative Mode players to use this item.
+
+## Game rules
+
+The mod adds following game rules:
+
+- `mishanguc:warn_deprecated_version`: by default `true`. If using a Minecraft version that will not be supported by this mod later, the player will get informed.
+- `mishanguc:force_placing_tool_access`: by default `CREATIVE_ONLY`. Determines which players can use Force Placing Tool.
+- `mishanguc:carrying_tool_access`: by default `ALL`. Determines which players can use Carrying Tool.
+- `mishanguc:explosion_tool_access`: by default `ALL`. Determines which players can use Explosion Tool.
+
+For the last three game rules, accepted values are `ALL`, `OP_ONLY`, `CREATIVE_ONLY` and `CREATIVE_OP_ONLY`. Server operators can approprately modify the users' access to these items to avoid abusing.
