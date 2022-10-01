@@ -1,1 +1,1 @@
-Welcome to the mishanguc wiki!
+Welcome to the mishanguc wiki! Please click 'Mod Content' or '模组内容' in the page list.
