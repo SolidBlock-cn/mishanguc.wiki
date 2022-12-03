@@ -44,6 +44,7 @@ The mod adds sign blocks in various textures, all of which are waterloggable. Th
 
 - Hung sign. Hung under the block above, with two sides where texts can be written. If it connects to solid blocks or sign bar blocks above, the sign bar will be shown. The text on the hung sign corresponds to direction, and rotation is not yet supported. If you place blocks with NBT, you may need to make should the direction placed is the same as when you get, or the text may not show. (For instance, if you hold Ctrl and pick a hung sign block with sides facing south and north, then when placed it should be also south-north. If the block placed is with sides facing east and west, then the north and south side do not exist so the text you saved does not show.)
 - Wall sign. Placed on the surface of block (can be side, top, bottom). Only one side can have text. Besides, the mod also provides an invisible sign and invisible glowing side, which are invisible but the text on them is visible.
+- Standing sign. Placed on the floor (can also be hovered). Like vanilla signs, have 16 directions, but both sides can have texts (like hung signs). When placed, if a block exists beneath, the post will display. Hold Shift and click the sign (do not hold blocks in hand) to manually trigger the display of that post.
 
 Click the sign to edit text. For hung signs, click the side to edit texts on that side. Sign supports multiline texts. You may set following properties for each line of text:
 
@@ -209,7 +210,7 @@ This item has the following properties:
 
 - Power, or range of the explosion, 4 by default. Hold Shift or Alt and scroll mouse wheel to adjust explosion power, which is ranging from -128 to 128 in Creative Mode, or from 0 to 64 in other modes. Zero-power explosions have no effect. Negative-power explosions will not destroy blocks, but can spread entities out and even irritate them, but will not actually hurt them or heal them.
 - Whether to create fire, false by default. If true, the explosion will be similar to explosion of beds or respawn anchors. If the explosion creates fire, the fire can be created even if the explosion type is "none".
-- Explosion type, which can be "break", "destroy" or "none", and the default is "break". "Break" is similar to TNT explosion. All affected blocks drop at the chance of 100%, and experience orbs may be generated. "Destroy" explosion only drop blocks at a small chance, and the larger power of explosion, the small chance of drops. For example, if there is an explosion with power 32, type "destroy", the destroyed block can drop at the chance of 1/32. Some rare blocks can guarantee 100% dropping, which subject to theirs loot tables. "None"-type explosions will not affect blocks, but can still hurt entities.
+- Explosion type, which can be "keep", "destroy" or "destroy with decay", and the default is "destroy". "Destroy" is similar to TNT explosion in default situations. All affected blocks drop at the chance of 100%, and experience orbs may be generated. "Destroy with decay" explosion only drops blocks at a small chance, and the larger power of explosion, the small chance of drops. For example, if there is an explosion with power 32, type "destroy with decay", the destroyed blocks can drop at the chance of 1/32. Some rare blocks can guarantee 100% dropping, which subject to theirs loot tables. The "keep" explosions will not affect blocks, but can still hurt entities.
 
 The block can be used in Survival mode, wearing off its durability. Degree of durability worn in each explosion depends on its explosion power. Using negative-power explosion tools can restore durability, though the explosion power cannot be adjusted to negative in Survival Mode.
 
@@ -276,4 +277,4 @@ The mod adds following game rules:
 - `mishanguc:carrying_tool_access`: by default `ALL`. Determines which players can use Carrying Tool.
 - `mishanguc:explosion_tool_access`: by default `ALL`. Determines which players can use Explosion Tool.
 
-For the last three game rules, accepted values are `ALL`, `OP_ONLY`, `CREATIVE_ONLY` and `CREATIVE_OP_ONLY`. Server operators can approprately modify the users' access to these items to avoid abusing.
+For the last three game rules, accepted values are `ALL`, `OP_ONLY`, `CREATIVE_ONLY` and `CREATIVE_OP_ONLY`. Server operators can appropriately modify the users' access to these items to avoid abusing.
