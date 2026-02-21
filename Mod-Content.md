@@ -73,8 +73,8 @@ Click the sign to edit text. For hung signs, click the side to edit texts on tha
 - The offset on X, Y and Z axes. Pay attention to the Z-offset, which may move your texts out of the plane, possibly to display behind the sign (causes invisibility) or in front of the sign (midair text).
 - Scale on X and Y, the effect of which adds on text size. Note that if the scale is zero, the text does not show. There is no Z-scale, as the text is within the plane. Scaling on the Z axis is meaningless.
 - Rotation on X, Y and Z axes.
-- Text color. You can click the button to adjust text color (only 16 vanilla colors).
-- [For MC version ≥ 1.17] Text outline color. You click the button to set: no outline displayed, determine outline color according to text color (similar to vanilla glowing sign), select a vanilla color, or an auto glow color for vanilla colors.
+- Text color. You can click the button to adjust text color (only 16 vanilla colors). You can also see custom colors (see below).
+- Text outline color. You click the button to set: no outline displayed, determine outline color according to text color (similar to vanilla glowing sign), select a vanilla color, or an auto glow color for vanilla colors. You can also set custom colors (see below).
 - Shade. Not recommended. When multiple texts in different directions have shade on, text layers may be displayed correctly.
 - Absolute mode. Lines in absolute mode will be ignored when rearranging texts.
 - Horizontal and vertical alignment.
