@@ -81,7 +81,7 @@ Click the sign to edit text. For hung signs, click the side to edit texts on tha
 
 Buttons are enhanced on the sign edit screen: Click the button to adjust value; right-click the button or Shift-click to adjust in the opposite direction; click with the mouse wheel or click with Shift+Alt to return default value. Mouse wheel can also be scrolled to adjust values. Besides, hold Ctrl to adjust 8 times speed, or hold Alt to adjust 1/8 times speed.
 
-You can set custom values for various buttons, by clicking "set custom value", then clicking the button you want to set custom value of, and type. If you're setting custom value for text color or outline color, you can type color name (such as `red`) or hex format, supporting the following formats: `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`. When setting custom values for outline color, type `none` to set to not displayed, type `auto` to set to auto-decided.
+You can set custom values for various buttons, by clicking "set custom value", then clicking the button you want to set custom value of, and type. Besides, you can also press Tab to focus on the button, then press Ctrl + E to edit custom value. If you're setting custom value for text color or outline color, you can type color name (such as `red`) or hex format, supporting the following formats: `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`. When setting custom values for outline color, type `none` to set to not displayed, type `auto` to set to auto-decided.
 
 > **Please note:** If the text is translucent and bolded, or the text has translucent outlines, z-fighting may happen.
 >
@@ -91,15 +91,11 @@ You can set custom values for various buttons, by clicking "set custom value", t
 
 Several sign blocks can be placed connected, but the texts are not auto-connected. However, the text can exceed the area of the sign itself. For example, if you have two sign blocks placed together, and need center text on the connected sign, you may type for the left sign, set the alignment to center, and right-offset 8 units.
 
-When adding multiple lines of text, texts are not automatically rearranged, and you may find multiple lines overlap. You can click "Rearrange all" to arrange all text lines except those in absolute mode, and text lines will be arranged according to text size. Text lines with different vertical aligning are mutually independent. Each line of text keeps a margin of 1/8 lines above and below the line. Of course, you can manually adjust the Y-offset to arrange them.
+When adding multiple lines of text, texts are not automatically rearranged, and you may find multiple lines overlap. You can click "Adjust positions" to arrange all text lines except those in absolute mode, and text lines will be arranged according to text size. Text lines with different vertical aligning are mutually independent. Each line of text keeps a margin of 1/8 lines above and below the line. Of course, you can manually adjust the Y-offset to arrange them.
 
 You can select multiple lines at once, by holding Ctrl or Shift and select, then you can type in multiple lines simultaneously, or set formats for multiple lines. When setting such properties like scale, size, position or rotation, if you increase or decrease values with the button, the property of each selected line will increase or decrease correspondingly. If you restore default value, or set custom value, or set other properties, the properties or all selected lines will be set to the same value.
 
-If you have not created texts on the sign yet, you can directly add text, or just apply templates, which include:
-
-- Two lines of centered text, and the size of the second line is half as the first. Usually used to make bilingual signs.
-- A left-arrow and two lines of left-aligned text, used to make bilingual signs with a left arrow.
-- A right-arrow and two lines or right-aligned text, used to make bilingual signs with a right arrow.
+If you have not created texts on the sign yet, you can directly add text, or just apply [sign presets](#sign-presets).
 
 For hung signs and standing signs, if there are texts already present on the back side, you can copy from it. When copying text from the back, all X-offset and horizontal alignments will be flipped, and arrow characters (e.g. `→`) in the text will also flip. This is quite convenient when creating signs with text on both sides.
 
@@ -108,9 +104,47 @@ You can click "flip" when selecting one line of text. The X-offset, horizontal a
 Each line of text can define special content, such as:
 
 - `-json <raw JSON>` in the text box, custom JSON text, e.g. `-json {text:"Some text", color:red, bold:true}`. The JSON parser in this mod is "lenient", so you can leave out quotation marks for keys and values.
+- `-nbt <text component NBT>`, specify texts with NBT, which only supports versions 1.21.5 and above.
 - `-rect <width> <height>` to make a rectangle. The size of the rectangle will be also affected by text size and X and Y scales.
-- `-pattern <pattern name>` to create a pattern defined by this mod. This mod only installed pre-defined several arrow patterns. Although they can be achieved by normal texts, there are some issues: unless the player enables "force Unicode font", the up/down/left/right arrow characters (`↑↓←→`) displays one time larger than corner arrow characters (`↖↙↗↘`), and these characters are not aligned well; for example, two arrow characters are not displayed on a same horizontal baseline. In light of such issues, `-pattern <pattern name>` can be used to display patterns, which are not affected by font type and make sure strict alignment. Available pattern names include: `al`, `ar`, `at`, `ab`, `alt`, `art`, `alb`, `arb`, `circle`, `ban`, `ulb`, `urb`, `ult`, `urt`.
+- `-pattern <pattern name>` to create a pattern defined by this mod. This mod only installed pre-defined several arrow patterns. Although they can be achieved by normal texts, there are some issues: unless the player enables "force Unicode font", the up/down/left/right arrow characters (`↑↓←→`) displays one time larger than corner arrow characters (`↖↙↗↘`), and these characters are not aligned well; for example, two arrow characters are not displayed on a same horizontal baseline. In light of such issues, `-pattern <pattern name>` can be used to display patterns, which are not affected by font type and make sure strict alignment. Supported pattern names include:
+    - `empty`
+    - `arrow-left`, alias: `al`
+    - `arrow-right`, alias: `ar`
+    - `arrow-up`, alias: `arrow-top`, `au`, `at`
+    - `arrow-down`, alias: `arrow-bottom`, `ad`, `ab`
+    - `arrow-left-thin`
+    - `arrow-right-thin`
+    - `arrow-up-thin`
+    - `arrow-down-thin`
+    - `arrow-left-up`, alias: `arrow-left-top`, `alu`, `alt`
+    - `arrow-right-up`, alias: `arrow-right-top`, `aru`, `art`
+    - `arrow-left-down`, alias: `arrow-left-bottom`, `ald`, `alb`
+    - `arrow-right-down`, alias: `arrow-right-bottom`, `ard`, `arb`
+    - `arrow-left-turn-up`, alias: `altu`
+    - `arrow-right-turn-up`, alias: `artu`
+    - `arrow-left-turn-down`, alias: `altd`
+    - `arrow-right-turn-down`, alias: `artd`
+    - `arrow-left-right`, alias: `alr`
+    - `arrow-up-down`, alias: `aud`
+    - `circle-small`, alias: `small-circle`
+    - `circle-medium`, alias: `medium-circle`, `circle`, `O`
+    - `ban`
+    - `u-turn-left-down`, alias: `u-turn-left-bottom`, `uld`, `ulb`
+    - `u-turn-right-down`, alias: `u-turn-right-bottom`, `urd`, `urb`
+    - `u-turn-left-up`, alias: `u-turn-right-top`, `ulu`, `ult`
+    - `u-turn-right-up`, alias: `u-turn-right-top`, `uru`, `urt`
+    - `cross-small`, alias: `small-scross`
+    - `cross-medium`, alias: `medium-cross`, `cross`, `X`
+    - `cross-large`, alias: `large-cross`
+    - `square-small`, alias: `small-square`
+    - `square-medium`, alias: `medium-square`, `square`
+    - `square-large`, alias: `large-square`
+    - `square-slant-small`, alias: `small-slant-square`
+    - `square-slant-medium`, alias: `medium-slant-square`
+    - `square-slant-large`, alias: `large-slant-square`
+    - Note: Specifying custom patterns is not supported. To use more complicated patterns, it is recommended to use `-texture` format, or use the vanilla sprite component (example: `-nbt {sprite: xxx}`).
 - `-texture <texture path>` to display a texture. The display of the texture is dependent on your resource pack. Letting servers send custom textures to client, or access network images, are not supported yet.
+    - Compared to the mod, it is preferred to use sprite text component, which is more stable and supports the animated textures in the resource pack. For example: `-nbt {sprite: 'block/lava_still'}`.
 
 About the keyboard control added in 1.19.4: Minecraft added the keyboard-only control for the sign edit screen. When you are using only keyboard, you can edit the sign text via the following methods:
 
@@ -119,6 +153,8 @@ About the keyboard control added in 1.19.4: Minecraft added the keyboard-only co
 - Press `Ctrl + I/S/U/O` to fastly toggle the italic, strikethrough, underline and obfuscation. Note that pressing Ctrl + B cannot apply bold, because it conflicts with the hotkey of narrator.
 - Press `Ctrl + Shift + Equal` or `Ctrl + KP_Add` to add a row. Press `Ctrl + Minus` or `Ctrl + KP_Minus` to remove that row.
 - Press `Ctrl + Shift + Up/Down` to move the current line.
+
+Click the "hide" button to hold the whole editing interface, leaving the "hide" button itself to allow you to watch the real effect. Press again to restore display. Hold Shift and click the "hide" button to enable or disable simplified ode. In simplified mode, even if there are many texts, the text editing interface will still display in a smaller area, leaving more room for displaying the actual effect while editing the text. To adjust the height of the text area, hover the mouse on the "hide" button and scroll the mouse wheel, or when the "hide" button has a focus, hold Shift and press the up/down arrow key.
 
 Honeycomb can be used to wax signs (those in this mod only). In Creative Mode, honeycomb can remove wax on sign. Wax cannot be removed under non-Creative Mode. Waxed signs cannot be edited, nor be made glow of removed the glow.
 
@@ -370,3 +406,36 @@ The mod adds the following game rules:
 - `mishanguc:explosion_tool_access`: by default `ALL`. Determines which players can use [Explosion Tool](#explosion-tool).
 
 The accepted values are `ALL`, `OP_ONLY`, `CREATIVE_ONLY` and `CREATIVE_OP_ONLY`. Server operators can appropriately modify the users' access to these items to avoid abusing.
+
+## Sign presets
+
+When editing the sign texts, if no text is added, all available presets will be displayed. There are currently 6 builtin sign presets:
+
+- left arrow + 1 line of text (`left_arrow_one_line`)
+- 1 line of text (`one_line`)
+- right arrow + 1 line of text (`right_arrow_one_line`)
+- left arrow + 2 lines of text (`left_arrow_two_lines`)
+- 2 lines of text (`two_lines`)
+- right arrow + 2 lines of text (`right_arrow_two_lines`)
+- The "two lines of text" in the presets above, are one line with size 6, and one line with size 3. The arrows can be used in direction indicates such as subway.
+  The sign presets (excluding builtin) are store in `configs/mishanguc_sign_presets/<id>.json`, while "id" is anything that can be used as a filename, can contain Chinese, but cannot contain some special characters, and does not support subfolders. Each file is a `json` format, and supports the following fields:
+- `order`: Integer, optional, by default 0. Used to control the order when displaying sign presets. The lower value, the higher priority. The order of the six builtin presets are respectively integers from -6 to -1.
+- `name`: Text component. Optional. The display name of the preset in the interface. If not specified, the translation key `signPreset.mishanguc.<id>.name` will be used, and the id will be displayed directly as a fallback if the translation key does not exist.
+- `description`: Text component. Optional. The description of the preset. In the sign edit screen, when the cursor is hovered on the button, of the button gets focus, the description will be displayed if it exists.
+- `text_contexts`: The text list. Required. The format of each format is equivalent to the format of each text in the sign.
+- `initial_focus`: Integer. Optional. By default, 0. This value indicates which line of text will be automatically selected when the preset is applied. For example, if the value of `initial_focus` is 2, upon applying the preset the third line of text will be automatically selected. The value of this field must be lower than the amount of elements of text list, but when the text list is empty (amount is 0), this value can be 0.
+  Added corresponding commands to handle sign presets. All commands are executed on the client side, not the server side, and it takes affect immediately after execution and relevant files will be updated. All IO operations of files will be executed on a separate thread.
+- `/mishanguc:signpreset path`: Show the path where the sign presets are stored. When the path exist, click the relevant message to show in Explorer.
+- `/mishanguc:signpreset list`: Show a list of all current presets.
+- `/mishanguc:signpreset reload`: Reload sign presets from the disk. Note: `/reload` command will not reload sign presets.
+- `/mishanguc:signpreset save <id> [args]`: Store the sign presets. When executing, you need to locate your crosshair on a sign block of Mishang Urban Construction mod. You can specify some extra arguments (`[args]`), in the NBT object format, supporting the following fields:
+    - `force`: False by default. If true, when the sign preset file of the same name exist, or when the builtin preset exists with the same name, it will still normally saved. If false, the command will noe execute. Besides, when the sign text is empty (no a single line), if `force` is false, the command will also not be executed.
+    - `order`: Integer.
+    - `initial_focus`: Integer.
+    - `name`: Text component.
+    - `description`: Text component.
+- `/mishanguc:signpreset delete <id>`: Delete a sign preset. If deleting a non-builtin sign preset, the file `<id>.json` will be tried to delete. If deleting a builtin sign preset, the file `<id>.json` will be created with an empty JSON, marking this builtin sign preset not to be loaded.
+- `/mishanguc:signpreset reset <id>`: Reset a sign preset. For non-builtin sign presets, it will be delected (equivalent to `/mishanguc:signpreset delete <id>` command). For builtin sign presets, no matter it is overridden or marked no to load, the file `<id>.json` will be deleted to restore the builtin sign preset.
+- `/mishanguc:signpreset reset`: Reset all sign presets, and restore all builtin sign presets. All JSON files in `config/mishanguc_sign_presets` will be deleted.
+- Note: All presets will be automatically adjusted position when applied, even if not adjusted when saving. If you do not need to adjust, please set the relevant text lines to absolute mode.
+- The size of builtin sign presets is now 6 and 3 (for two lines) for all blocks. Formerly, the size of builtin sign presets is 8 and 4 for full wall sign blocks; note that the default text size will still depend on the sign itself, and for full wall sign the default text size is 8 and for other blocks it is 6.
