@@ -131,7 +131,7 @@ Each line of text can define special content, such as:
     - `ban`
     - `u-turn-left-down`, alias: `u-turn-left-bottom`, `uld`, `ulb`
     - `u-turn-right-down`, alias: `u-turn-right-bottom`, `urd`, `urb`
-    - `u-turn-left-up`, alias: `u-turn-right-top`, `ulu`, `ult`
+    - `u-turn-left-up`, alias: `u-turn-left-top`, `ulu`, `ult`
     - `u-turn-right-up`, alias: `u-turn-right-top`, `uru`, `urt`
     - `cross-small`, alias: `small-scross`
     - `cross-medium`, alias: `medium-cross`, `cross`, `X`
