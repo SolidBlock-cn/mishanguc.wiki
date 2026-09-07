@@ -1,5 +1,5 @@
-Click a block entity or entity to see all of its NBT data tags.
+Click a block with a block entity or entity to see all of its NBT data tags. This tool queries the server data of block entity or entity.
 
-Notice NBT data may differ between client and server (including in single-player mode). For example, a chest is always empty on the client side. This tool queries the server data of block entity or entity.
+The presentation form of NBT data is optimized, and the complicated content will be collapsed.
 
 This tool can't be crafted, but can be used in Survival Mode.
