@@ -1,3 +1,4 @@
+- [[Home]]
 - 方块 / Blocks
     - [[道路方块]] / [[Road blocks]]
     - [[道路标记方块]] / [[Road mark blocks]]
@@ -5,7 +6,7 @@
     - [[告示牌方块]] / [[Sign blocks]]
     - [[栏杆]] / [[Handrails]]
     - [[自定义染色方块]] / [[Blocks with custom colors]]
-- 物品 / Tools
+- 物品 / Items
     - [[道路连接状态调试工具]] / [[Road connection state debug tool]]
     - [[ID检查工具]] / [[ID checking tool]]
     - [[快速建造工具]] / [[Fast building tool]]
