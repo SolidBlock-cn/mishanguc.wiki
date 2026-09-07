@@ -1,0 +1,1 @@
+Click a block or entity to see the ID (including raw ID and text ID) and name of the block or entity. Holding this item will not interact of the block or entity, or destroy the block or hurt the entity. Press Shift to get the ID of fluids. Click in midair to see the ID of biome.
