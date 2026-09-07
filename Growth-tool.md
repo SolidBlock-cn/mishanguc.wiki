@@ -1,0 +1,3 @@
+Use this tool to adjust the growing state of nearby crops and mobs. Crops, baby animals and baby monsters instantly mature, slimes and magma cubes become large. Hold Shift to realize opposite effects: crops come back to initial stages, and animals and monsters become babies, and slimes and magma cubes become small. Each time used, the effect for each block or entity wears one durability.
+
+Can be used in a dispenser.
