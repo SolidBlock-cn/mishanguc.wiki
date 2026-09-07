@@ -11,3 +11,5 @@ Column light blocks and column light tubes are one block length, can be placed h
 The difference between light and light tube: light tube blocks look luminous in all parts, while light blocks display a background of gray concrete. A light can be crafted from a light tube and a gray concrete; for example, a white thick strip light can be crafted from a white thick strip light tube and a white concrete.
 
 Besides, there are auto-connecting decoration light blocks, which are attached to block sides and can automatically connect in each direction to other light blocks (including strip light tubes, corner light tubes and other auto-connecting light tubes).
+
+All full light blocks can be used in sulfur cubes, and the sulfur cube archetype is `regular`.
