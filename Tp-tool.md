@@ -1,0 +1,1 @@
+Use this item to teleport to any place, no more than 256 blocks far. Note that you may be crushed into a block after teleporting. Each usage of this item wears off durability, and the number of durability worn depends on the distance teleported.
