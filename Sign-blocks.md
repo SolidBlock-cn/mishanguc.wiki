@@ -33,7 +33,7 @@ When adding multiple lines of text, texts are not automatically rearranged, and 
 
 You can select multiple lines at once, by holding Ctrl or Shift and select, then you can type in multiple lines simultaneously, or set formats for multiple lines. When setting such properties like scale, size, position or rotation, if you increase or decrease values with the button, the property of each selected line will increase or decrease correspondingly. If you restore default value, or set custom value, or set other properties, the properties or all selected lines will be set to the same value.
 
-If you have not created texts on the sign yet, you can directly add text, or just apply [sign presets](#sign-presets).
+If you have not created texts on the sign yet, you can directly add text, or just apply [[sign presets]].
 
 For hung signs and standing signs, if there are texts already present on the back side, you can copy from it. When copying text from the back, all X-offset and horizontal alignments will be flipped, and arrow characters (e.g. `→`) in the text will also flip. This is quite convenient when creating direction signs with text on both sides.
 
