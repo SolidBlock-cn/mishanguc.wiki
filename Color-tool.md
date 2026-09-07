@@ -25,4 +25,4 @@ Amount of modification applied to color is controlled by component `mishanguc:co
 
 > **Note:** If you decrease the saturation to 0 (gray) with color tool that modifies saturation, or change the luminosity to 0 (black) or 1 (white) with color tool that modifies luminosity, then the color's hue will be 0 or 1 (red), and saturation will be 0. For example, if you decrease the saturation to 0, and then increase it, it will only be red. If you change luminosity to 0 or 1 and then increase or decrease it, it will be only gray.
 
-The item can be used in Survival Mode, each usage wears off one durability. Picking color does not wear off durability.
+The item can be used in Survival Mode and has the durability of 1024. Each usage wears off one durability. Picking color does not wear off durability.
