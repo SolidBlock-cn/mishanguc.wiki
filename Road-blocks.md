@@ -27,3 +27,5 @@ Various road blocks can be converted to slabs in a crafting table or stonecutter
 Road blocks or slabs with white or yellow dye can be crafted into road blocks or slabs with lines.
 
 You can clear the line of on the road blocks with a stonecutter.
+
+All full road blocks have block and item tag `#mishanguc:road_blocks`. All road slab blocks have block and item tag `#mishanguc:road_slab`. These all full and slab blocks have block and item tag `#mishanguc:roads`. Full road blocks can be used in sulfur cubes, and the sulfur cube archetype is `slow_bouncy`.
